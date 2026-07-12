@@ -216,3 +216,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- LWR-fuel-management: regenerable OpenMC scratch and large results ---
+# Working directories written by the depletion / eigenvalue runs (regenerable
+# from the scripts; contain large .h5 statepoints).
+assembly_run/
+boron_run/
+depletion_run/
+probe_run/
+reload_run/
+shuffle_run/
+shuffle_run_9/
+
+# Curated results archive (large .h5; kept locally, not in git).
+results_archive/
+
+# Stray OpenMC output files, if any land at the repo root.
+*.h5
+statepoint.*.h5
+summary.h5
