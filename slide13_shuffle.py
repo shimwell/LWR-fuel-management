@@ -1,4 +1,4 @@
-# Deck slides 13-14 -> reactivity_shuffle.png (N_SWAP=1), reactivity_shuffle_9rod.png (N_SWAP=9)  |  see README_SIMULATIONS.md
+# Deck slides 13-16 (maps + reactivity, 1-rod and 9-rod) -> reactivity_shuffle.png (N_SWAP=1), reactivity_shuffle_9rod.png (N_SWAP=9)  |  see README_SIMULATIONS.md
 """Minimal fuel shuffle: deplete, relocate the most/least burnt rods, continue.
 
 A finite NP x NP lattice of fresh UO2 pins with vacuum boundaries (no reflector,

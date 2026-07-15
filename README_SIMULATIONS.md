@@ -39,11 +39,11 @@ Nuclear data (set inside `lwr_model.py`): ENDF/B-VIII.1 cross sections +
 | 10 | `slide10_boron_letdown.py`   | `boron_letdown.png`             | depletion data + eigenvalue |
 | 11 | `slide11_geometry_3d.py`     | `geometry_3d.png`               | lwr_model |
 | 12 | `slide12_assembly_mesh.py`   | `assembly_mesh_maps.png`        | eigenvalue |
-| 13 | `slide13_shuffle.py`         | `reactivity_shuffle.png`  (N_SWAP=1) | depletion |
-| 14 | `slide13_shuffle.py`         | `reactivity_shuffle_9rod.png` (N_SWAP=9) | depletion |
-| 16 | `slide16_reload.py`          | `reactivity_reload.png`         | depletion |
-| 17 | `slide17_sawtooth.py`        | `reactivity_sawtooth.png`       | LRM fit (analytical) |
-| 18 | `slide18_lrm_design.py`     | `reactivity_design.png`         | LRM fit (analytical) |
+| 14 | `slide13_shuffle.py`         | `reactivity_shuffle.png`  (N_SWAP=1) | depletion |
+| 16 | `slide13_shuffle.py`         | `reactivity_shuffle_9rod.png` (N_SWAP=9) | depletion |
+| 17 | `slide17_reload.py`          | `reactivity_reload.png`         | depletion |
+| 18 | `slide18_sawtooth.py`        | `reactivity_sawtooth.png`       | LRM fit (analytical) |
+| 19 | `slide19_lrm_design.py`     | `reactivity_design.png`         | LRM fit (analytical) |
 
 `slide13_shuffle.py` also has modes: `plot` (re-render reactivity plot) and
 `map` (burnup map). Set `N_SWAP` at the top for 1-rod vs 9-rod.
@@ -69,9 +69,9 @@ python slide10_boron_letdown.py    # eigenvalue searches; needs openmc on PATH
 python slide11_geometry_3d.py
 python slide12_assembly_mesh.py
 python slide13_shuffle.py          # N_SWAP=1 then set 9 and rerun
-python slide16_reload.py           # deplete, replace burnt rods with fresh, continue
-python slide17_sawtooth.py       # analytical LRM sawtooth (needs depletion_results.h5)
-python slide18_lrm_design.py     # analytical LRM design curves (needs depletion_results.h5)
+python slide17_reload.py           # deplete, replace burnt rods with fresh, continue
+python slide18_sawtooth.py       # analytical LRM sawtooth (needs depletion_results.h5)
+python slide19_lrm_design.py     # analytical LRM design curves (needs depletion_results.h5)
 ```
 
 Result files (`.h5`) from the main runs are archived under `results_archive/`

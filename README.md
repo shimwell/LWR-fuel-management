@@ -34,7 +34,7 @@ The deck (18 content slides + summary) builds up in three acts:
 | `lwr_model.py` | Shared pin-cell model + materials (nuclear-data paths set here) |
 | `lwr_depletion.py` | Runs the single-pin depletion -> `depletion_run/` (data source for many slides) |
 | `plot_style.py` | Shared matplotlib style (presentation-readable fonts) |
-| `slide02_geometry.py` ... `slide18_lrm_design.py` | One script per slide figure |
+| `slide02_geometry.py` ... `slide19_lrm_design.py` | One script per slide figure |
 | `extra_reactivity_annotated.py` | Alternative annotated reactivity-vs-time plot (not in the deck) |
 | `*.png` | Generated figures used by the slides |
 | `*_run/` | OpenMC working directories (depletion results, statepoints) |
@@ -72,15 +72,15 @@ python slide10_boron_letdown.py
 python slide11_geometry_3d.py
 python slide12_assembly_mesh.py
 python slide13_shuffle.py         # N_SWAP=1 then set 9 and rerun
-python slide16_reload.py
-python slide17_sawtooth.py
-python slide18_lrm_design.py
+python slide17_reload.py
+python slide18_sawtooth.py
+python slide19_lrm_design.py
 
 # render the deck (PDF, or --html / --pptx)
 marp slides.md --pdf --allow-local-files -o slides.pdf
 ```
 
-The eigenvalue/depletion scripts (`slide10`, `slide12`, `slide13`, `slide16`)
+The eigenvalue/depletion scripts (`slide10`, `slide12`, `slide13`, `slide17`)
 also accept a `plot` argument that re-renders the figure from saved results
 without re-running the simulation, and a `quick` argument for a fast, low
 statistics smoke run.

@@ -2,6 +2,7 @@
 marp: true
 title: "In-core fuel management in LWRs: the Linear Reactivity Model"
 paginate: true
+math: mathjax
 ---
 
 <!--
@@ -59,17 +60,33 @@ the LRM, and how we use it.
 
 ## 1. Reactivity = how far from critical
 
-- A reactor is a neutron balance: **k = neutrons produced / neutrons lost**.
-- **Reactivity** is the same idea in one number:
+<div class="cols">
+<div>
+
+- The neutron balance in a reactor is the **effective multiplication factor** $k_{\text{eff}}$ (hereafter just k):
+  **k = neutrons produced / neutrons lost**.
+
+- **Reactivity** ($\rho$) rescales k into a distance from critical, zero when exactly critical:
   $\rho = (k-1)/k$  (in pcm, $1\ \text{pcm}=10^{-5}$).
-- k > 1 supercritical, k = 1 critical, k < 1 subcritical.
-- A power reactor sits at ρ = 0 while running; any built-in excess must be
-  controlled, and it changes as the fuel evolves.
+
+- A power reactor sits at ρ = 0 while running; any built-in excess must be controlled, and it changes as the fuel evolves.
+
+</div>
+<div>
+
+| k     | $\rho$     | State         | Neutron population |
+|-------|------------|---------------|--------------------|
+| k > 1 | $\rho$ > 0 | supercritical | growing            |
+| k = 1 | $\rho$ = 0 | critical      | steady             |
+| k < 1 | $\rho$ < 0 | subcritical   | dying away         |
+
+</div>
+</div>
 
 <!-- NOTES:
 A reactor is really just neutron bookkeeping: k is neutrons produced over
 neutrons lost. Reactivity rho is a rescaling of k that's zero at criticality
-and roughly additive, measured in pcm (hundred-thousandths). The one idea to
+and roughly additive, measured in pcm (hundred-thousandths) (per cent mille). The one idea to
 plant now: a running reactor is held at rho = 0, but fresh fuel WANTS far more
 than that. That built-in excess, and how it drains away and is managed, is the
 entire story of fuel management.
@@ -88,8 +105,9 @@ entire story of fuel management.
 <div>
 
 - 4% enriched UO$_2$ + Zircaloy clad + water, reflective boundaries.
-- Reflective walls = an **infinite lattice** (the core interior), so k is the
-  lattice value $k_\infty$.
+
+- Reflective walls = an **infinite lattice** (the core interior), so k is the lattice value $k_\infty$.
+
 - **Fresh: $k_\infty = 1.36$, $\rho \approx +26{,}000$ pcm.** Large excess.
 
 </div>
@@ -118,9 +136,10 @@ it's a genuine OpenMC eigenvalue result, not an assumption.
 </div>
 <div>
 
-- **Deplete** the fuel: couple a Monte Carlo flux solve to the Bateman
-  equations, ~1000 days at 30 W/gHM.
+- **Deplete** the fuel: couple a Monte Carlo flux solve to the Bateman equations, ~1000 days at 30 W/gHM.
+
 - Reactivity drops from +26,000 pcm toward zero.
+
 - The fall is **non-linear**: fast at first, then a long slow decline.
 
 </div>
@@ -149,9 +168,11 @@ two regimes have two different causes, which the next few slides unpack.
 <div>
 
 - Two fission products build from zero and strongly absorb neutrons:
-  **Xe-135** (~2 days) and **Sm-149** (~weeks).
-- At equilibrium they hold a **fixed ~3,400 pcm penalty**, not an ongoing
-  decline. This is the steep early part.
+
+  - **Xe-135** (λ ~2 days)
+  - **Sm-149** (λ ~weeks).
+
+- At equilibrium they hold a **fixed ~3,400 pcm penalty**, not an ongoing decline. This is the steep early part.
 
 </div>
 </div>
@@ -178,13 +199,15 @@ and then flattens: it's a one-time transient, not the long-term trend.
 </div>
 <div>
 
-- Nuclide chart: each square is a nuclide fission makes, coloured by its
-  **independent yield**. Fission makes two groups (light + heavy fragments).
-- Those fragments are neutron-rich, so they **beta-decay up-and-left** (N-1,
-  Z+1) toward stability; the mass-135 and mass-149 chains end at **Xe-135** and
-  **Sm-149**.
-- The poisons are made **indirectly** (via precursors), which is why they take
-  hours/days to build up.
+- Nuclide chart: each square is a nuclide fission makes
+
+- coloured by its **independent yield**.
+
+- Fission makes two groups (light + heavy fragments).
+
+- Those fragments are neutron-rich, so they **beta-decay up-and-left** (N-1, Z+1) toward stability; the mass-135 and mass-149 chains end at **Xe-135** and **Sm-149**.
+
+- The poisons are made **indirectly** (via precursors), which is why they take hours/days to build up.
 
 </div>
 </div>
@@ -214,7 +237,11 @@ take hours to days to build up, rather than appearing instantly.
 <div>
 
 - At thermal energy (0.025 eV) one atom absorbs far more than U-235 fissions:
-  **Xe-135 = 2.7 Mb, Sm-149 = 41 kb, U-235 fission = 586 b.**
+
+  - Xe-135 = 2.7 Mb
+  - Sm-149 = 41 kb
+  - U-235 fission = 586 b
+
 - So tiny amounts of Xe/Sm soak up a big share of the neutrons.
 
 </div>
@@ -243,8 +270,9 @@ neutrons. That's the "why" behind the fixed poison penalty two slides back.
 <div>
 
 - **U-235 is fissioned away** (to ~35% by end of life).
-- **U-238 breeds fissile Pu-239 / Pu-241**, which take over many fissions and
-  partly replace the lost U-235.
+
+- **U-238 breeds fissile Pu-239 / Pu-241**, which take over many fissions and partly replace the lost U-235.
+
 - Net: a slow, gentle loss (breeding offsets part of the burn).
 
 </div>
@@ -258,6 +286,17 @@ down to about a third of what we started with. But it's not that simple: U-238
 captures neutrons and breeds fissile plutonium, Pu-239 and Pu-241, and by end of
 life plutonium supplies a large fraction of the fissions. So the reactivity loss
 is gentler than pure U-235 burn-out would give - breeding props it up.
+
+The breeding paths (same capture-then-beta-decay moves as the poison chains):
+  Pu-239: U-238 (n,gamma) U-239 --beta, 23 min--> Np-239 --beta, 2.4 d--> Pu-239.
+  Pu-241: Pu-239 (n,gamma) Pu-240 (n,gamma) Pu-241. When Pu-239 absorbs a
+  neutron it fissions ~3/4 of the time; the ~1/4 that just captures makes
+  Pu-240 (not fissile), and a further capture makes Pu-241 (fissile again).
+Note the odd/even alternation: odd-N actinides (Pu-239, Pu-241) are fissile
+because the incoming neutron completes a pair and the extra binding drives
+fission - same pairing argument as the Xe-135 cross-section. Timescales:
+Pu-239 appears within days of startup; Pu-241 needs two successive captures,
+so it only becomes significant late in the cycle.
 -->
 
 ---
@@ -273,8 +312,11 @@ is gentler than pure U-235 burn-out would give - breeding props it up.
 <div>
 
 - Versus a straight line (fit to the early burn), the real curve:
-  **(1)** dips fast at the start (Xe/Sm poisons),
-  **(2)** bows up later (Pu-239 props it up, slope shallows).
+
+  - dips fast at the start (Xe/Sm poisons),
+
+  - bows up later (Pu-239 props it up, slope shallows).
+
 - Bottom panel: the causes behind each.
 
 </div>
@@ -303,8 +345,10 @@ plutonium growing. So we should be honest that it's curved. And yet...
 <div>
 
 - Drop the startup transient: reactivity then falls close to a straight line.
+
 - $\rho(t) \approx \rho_0 - A\,t$, with $\rho_0\approx 23{,}000$ pcm,
   $A\approx 21$ pcm/day.
+
 - The **Linear Reactivity Model**: approximate but useful; hits zero at
   ~1076 days ($\approx 32$ MWd/kg).
 
@@ -321,6 +365,17 @@ day). It's an approximation, but a very good one, and it's the workhorse of
 fuel-cycle design. The line crosses zero at about 1076 days, or 32 MWd/kg -
 that's how far a single batch of this fuel could go on its own. This slide is the
 hinge of the whole talk.
+
+How to read the curve (likely audience question): it shows the EXCESS reactivity
+that control must cancel, not the operating state. The reactor runs at rho = 0
+throughout - soluble boron, rods and burnable poisons insert exactly the negative
+reactivity the curve shows. The zero-crossing is where that requirement hits
+zero: boron ~0 ppm, rods out, nothing left to withdraw - end of life. And burn
+rate is set by POWER, not reactivity: at 30 W/gHM the fuel burns at the same
+rate whether the suppressed excess is 20,000 pcm or 200. Caveat: we deplete
+without the control absorbers actually present; real control history shifts the
+spectrum and Pu buildup slightly, moving the zero-crossing a little, not
+qualitatively.
 -->
 
 ---
@@ -335,13 +390,16 @@ hinge of the whole talk.
 </div>
 <div>
 
-- **Left:** the fuel alone always wants to run supercritical (red). Soluble
-  **boron** cancels that excess so the **net ρ = 0** (blue) - the reactor stays
-  critical. The shaded gap is what boron holds down.
-- **Right:** the boron needed, from **~4,900 ppm** fresh to **~0 at end of
-  cycle** -> no hold-down left, so **refuel**.
-- ~4,900 ppm is impractically high: real cores also use burnable poisons and
-  control rods (boron alone is limited to ~1,800 ppm).
+- **Left:** the fuel alone always wants to run supercritical (red).
+
+- Soluble **boron** cancels that excess so the **net ρ = 0** (blue) - the reactor stays
+  critical. 
+
+- The shaded gap is what boron holds down.
+
+- **Right:** the boron needed, from **~4,900 ppm** fresh to **~0 at end of cycle** -> no hold-down left, so **refuel**.
+
+- ~4,900 ppm is impractically high: real cores also use burnable poisons and control rods (boron alone is limited to ~1,800 ppm).
 
 </div>
 </div>
@@ -370,12 +428,13 @@ burnable poisons and control rods, keeping soluble boron under ~1,800 ppm.
 </div>
 <div>
 
-- So far, one reactivity number for the whole lattice. But a real core is
-  **finite and 3D**, so *where* the fuel sits matters too - let's look at it.
-- Fuel is thousands of thin **rods** in water; the water **moderates** (slows
-  neutrons to thermal energies, where they fission efficiently).
-- A real core has **~50,000** rods; a finite chunk of them leaks at its edges
-  (next slide).
+- So far, one reactivity number for the whole lattice.
+
+- But a real core is **finite and 3D** *where* the fuel sits matters too.
+
+- Fuel is thousands of thin **rods** in water; the water **moderates** (slows neutrons to thermal energies, where they fission efficiently).
+
+- A real core has **~50,000** rods; a finite chunk of them leaks at its edges.
 
 </div>
 </div>
@@ -403,9 +462,12 @@ at its edges, which is the next slide.
 </div>
 <div>
 
-- A finite assembly leaks at its edges; power (a mesh tally) peaks where
-  leakage is lowest: a **radial dome** and an **axial cosine**.
+- A finite assembly leaks at its edges.
+
+- Power (a mesh tally) peaks where leakage is lowest.
+
 - A geometry/leakage effect; the lattice $k_\infty$ is the same everywhere.
+
 - Real cores are huge, so they barely leak.
 
 </div>
@@ -420,12 +482,45 @@ and an axial cosine up the height (the vertical slice on the right). Important:
 this is a geometry and leakage effect - the material k-infinity is the same in
 every pin. Real cores are huge so they barely leak. The reason this matters for
 fuel management: it means different rods burn at different rates, which is
-precisely what lets us shuffle them.
+the next slide.
 -->
 
 ---
 
-## 13. Fuel management (1): shuffle one rod
+## 13. So rods burn at different rates
+
+<div class="cols">
+<div>
+
+![](shuffle_burnup_map.png)
+
+</div>
+<div>
+
+- The domed power shape, integrated over time, becomes a **domed burnup map**: each circle is one rod, coloured by U-235 consumed after 300 days.
+
+- **Centre: ~41% burnt. Corner: ~2%.** Same fuel, same day, position alone sets the burn rate.
+
+- That differential is an opportunity: swap the highlighted rods and the under-burnt corner fuel moves to where the flux is **shuffling**.
+
+</div>
+</div>
+
+<!-- _footer: 'produced by [slide13_shuffle.py](slide13_shuffle.py)' -->
+
+<!-- NOTES:
+The power dome from the last slide, left to run for 300 days, turns into this
+burnup map: the centre rod has used about 41% of its U-235 while the corner rod
+has used barely 2%. Same fuel, loaded the same day - the position alone set the
+burn rate. That spread is not a problem, it's an opportunity: the corner rods
+still hold nearly fresh fuel. The two highlighted rods - most burnt at the
+centre, least burnt at the corner - are exactly the pair we swap on the next
+slide.
+-->
+
+---
+
+## 14. Fuel management (1): shuffle one rod
 
 <div class="cols">
 <div>
@@ -436,7 +531,9 @@ precisely what lets us shuffle them.
 <div>
 
 - 21x21 assembly; each rod burns at its own rate (centre fastest).
+
 - Swap the most-burnt rod with the least-burnt: a small **+438 pcm** step.
+
 - **Transient**: rearranging adds no fuel, so it decays back within days.
 
 </div>
@@ -454,7 +551,40 @@ within days it relaxes back. Rearranging alone can't buy lasting reactivity.
 
 ---
 
-## 14. Fuel management (2): shuffle many rods
+## 15. Scaling up: the 9-for-9 swap plan
+
+<div class="cols">
+<div>
+
+![](shuffle_burnup_map_9rod.png)
+
+</div>
+<div>
+
+- One rod barely moved the needle, so shuffle **groups**: the **9 most-burnt** rods (cyan, centre) trade places with the **9 least-burnt** (green, corners).
+
+- Same burnup map as before, only the swap list has grown.
+
+- Moves a much larger share of the fresh fuel into the high-flux centre; the reactivity payoff is the next slide.
+
+</div>
+</div>
+
+<!-- _footer: 'produced by [slide13_shuffle.py](slide13_shuffle.py) (N_SWAP=9)' -->
+
+<!-- NOTES:
+Here's the plan for a bigger shuffle, on the same 300-day burnup map. Instead of
+one-for-one, we take the nine most-burnt rods - cyan circles, clustered at the
+centre - and swap them with the nine least-burnt - green circles, out in the
+corners. The map is identical to the one-rod slide; all that's changed is the
+swap list. Nine rods is a much larger slice of the assembly's fresh inventory
+moving into the high-importance centre, so we should expect a much larger
+reactivity step - and that's exactly what the next slide shows.
+-->
+
+---
+
+## 16. Fuel management (2): shuffle many rods
 
 <div class="cols">
 <div>
@@ -465,8 +595,9 @@ within days it relaxes back. Rearranging alone can't buy lasting reactivity.
 <div>
 
 - Swap the **9** most-burnt rods with the **9** least-burnt.
-- Bigger step, **+3,742 pcm**, and a lasting benefit (~+1,000 pcm) survives the
-  transient.
+
+- Bigger step, **+3,742 pcm**, and a lasting benefit (~+1,000 pcm) survives the transient.
+
 - Bigger reshuffle -> bigger, more persistent gain.
 
 </div>
@@ -484,28 +615,7 @@ that's the next slide.
 
 ---
 
-## 15. Shuffling also makes the core more linear
-
-- A single fresh batch has the ugly startup dip and a bent curve.
-- A multi-batch, shuffled core holds fuel at several burnup stages at once:
-  - only ~1/n of it is fresh, so the startup dip is **diluted**,
-  - averaging staggered batches **smooths the bumps**.
-- The core then declines in the smooth, repeatable, near-straight way the
-  Linear Reactivity Model assumes.
-
-<!-- NOTES:
-One more thing shuffling does, which ties back to the LRM. A single fresh batch
-has that ugly startup dip and a bent curve. But a shuffled, multi-batch core
-always holds fuel at several different burnup stages at once. Only about one-nth
-of it is fresh, so the startup dip is diluted, and averaging staggered batches
-smooths the bumps. The upshot: the whole core declines in the smooth, repeatable,
-near-straight way the Linear Reactivity Model assumes - so the model isn't just
-convenient, the fuel management actively makes it true.
--->
-
----
-
-## 16. The lasting boost: fresh fuel (reload)
+## 17. The lasting boost: fresh fuel (reload)
 
 <div class="cols">
 <div>
@@ -515,17 +625,21 @@ convenient, the fuel management actively makes it true.
 </div>
 <div>
 
-- Replace the most-burnt **third** of the rods with **fresh** fuel: reactivity
-  jumps **~+22,000 pcm** and stays **above** the old trend (dotted) - a
-  *lasting* boost, unlike the shuffle's transient.
+- Replace the most-burnt **third** of the rods with **fresh** fuel
+
+  - reactivity jumps **~+22,000 pcm** and stays **above** the old trend (dotted)
+
+  - a *lasting* boost, unlike the shuffle's transient.
+
 - New **fissile material** is what resets reactivity to start each cycle.
+
 - With the LRM this sets the n-batch discharge burnup
   $B_n = B_1\,\tfrac{2n}{n+1}$ (3-batch $\approx 48$ MWd/kg).
 
 </div>
 </div>
 
-<!-- _footer: 'produced by [slide16_reload.py](slide16_reload.py)' -->
+<!-- _footer: 'produced by [slide17_reload.py](slide17_reload.py)' -->
 
 <!-- NOTES:
 The lasting boost comes from fresh fuel. Here we deplete, then replace the
@@ -539,7 +653,7 @@ formula - a 3-batch scheme reaches about 48 MWd/kg.
 
 ---
 
-## 17. The equilibrium cycle: repeat every reload
+## 18. The equilibrium cycle: repeat every reload
 
 <div class="cols">
 <div>
@@ -549,17 +663,18 @@ formula - a 3-batch scheme reaches about 48 MWd/kg.
 </div>
 <div>
 
-- Do this every cycle: reactivity declines to zero, then a reload (discharge
-  the oldest batch, add fresh) jumps it back up - a **sawtooth**.
-- From an all-fresh core it converges to a repeating **equilibrium cycle**
-  (~540 days here).
-- Averaging n staggered batches gives a **smaller swing** and a **higher
-  discharge burnup** (3-batch: 1.5x single).
+- Do this every cycle: reactivity declines to zero, then a reload (discharge the oldest batch, add fresh) jumps it back up - a **sawtooth**.
+
+- From an all-fresh core it converges to a repeating **equilibrium cycle**.
+
+- Averaging n staggered batches gives a **smaller swing** and a **higher discharge burnup** (3-batch: 1.5x single).
+
+- Only ~1/n of the core is fresh at a time, so the startup dip is **diluted** and the average declines in the smooth, near-straight way **the LRM assumes** — management makes the model true.
 
 </div>
 </div>
 
-<!-- _footer: 'produced by [slide17_sawtooth.py](slide17_sawtooth.py) (data: lwr_depletion.py)' -->
+<!-- _footer: 'produced by [slide18_sawtooth.py](slide18_sawtooth.py) (data: lwr_depletion.py)' -->
 
 <!-- NOTES:
 Repeat that reload every cycle and you get the reactivity sawtooth: reactivity
@@ -568,12 +683,17 @@ and it declines again. Starting from an all-fresh core, successive cycles
 converge to a repeating equilibrium cycle - about 540 days here. The grey lines
 are the individual staggered batches whose average IS the sawtooth. Two payoffs
 of running more batches: a smaller reactivity swing per cycle, and a higher
-discharge burnup - 3-batch reaches 1.5 times the single-batch limit.
+discharge burnup - 3-batch reaches 1.5 times the single-batch limit. And one
+more, which ties back to the LRM: only about one-nth of the core is fresh at a
+time, so the xenon startup dip is diluted, and averaging staggered batches
+smooths the bumps of any single batch. The equilibrium core declines in the
+smooth, repeatable, near-straight way the Linear Reactivity Model assumes - the
+model isn't just convenient, the fuel management actively makes it true.
 -->
 
 ---
 
-## 18. Using the LRM: designing the fuel cycle
+## 19. Using the LRM: designing the fuel cycle
 
 <div class="cols">
 <div>
@@ -596,7 +716,7 @@ batches, ~50 MWd/kg, ~18-24 month cycles.
 </div>
 </div>
 
-<!-- _footer: 'produced by [slide18_lrm_design.py](slide18_lrm_design.py) (data: lwr_depletion.py)' -->
+<!-- _footer: 'produced by [slide19_lrm_design.py](slide19_lrm_design.py) (data: lwr_depletion.py)' -->
 
 <!-- NOTES:
 This is the payoff and the focus of the talk: the LRM as a design tool. From just
@@ -616,14 +736,16 @@ objectives.
 ## Summary
 
 1. Reactivity ρ = (k-1)/k; fresh LWR fuel starts ~+26,000 pcm.
-2. It falls: **poisons** (fast, from huge Xe/Sm cross sections) then **burnup**
-   (slow, softened by Pu breeding).
-3. A single batch is **not** linear, but over the cycle the **LRM**
-   ($\rho = \rho_0 - A\,B$) is a good straight-line approximation.
-4. Managed by **control** (boron holds net ρ = 0), **shuffling**, and **reload**
-   (fresh fuel = the lasting boost, repeated as the equilibrium cycle).
-5. The **LRM is the design tool**: number of batches and enrichment set the
-   discharge burnup, cycle length and BOC control margin.
+
+2. It falls: **poisons** (fast, from huge Xe/Sm cross sections) then **burnup** (slow, softened by Pu breeding).
+
+3. A single batch is **not** linear, but over the cycle the **LRM** ($\rho = \rho_0 - A\,B$) is a good straight-line approximation.
+
+4. Managed by **control** (boronation, control rods, burnable poisons), **shuffling**, and **reloading** 
+
+5. Refuelling an LWR means a **shutdown outage** (open the pressure vessel), so cycles can't be too short — batches and enrichment must buy 12–24 months at a time.
+
+6. The **LRM is the design tool**: number of batches and enrichment set the discharge burnup, cycle length and BOC control margin.
 
 *All numbers from OpenMC depletion of a minimal UO$_2$ model + ENDF/B-VIII.1 data.*
 
@@ -632,7 +754,11 @@ To recap the arc: reactivity is how far from critical; fresh fuel has a big
 excess. It drains away - fast from poisons, slowly from burnup softened by
 plutonium. A single batch is curved, but over the cycle the Linear Reactivity
 Model is an excellent straight-line fit. We manage the excess with control,
-shuffling and reload, which settles into the equilibrium sawtooth. And the LRM
+shuffling and reload, which settles into the equilibrium sawtooth. And remember
+why the cycle is shaped this way at all: an LWR can only be refuelled shut
+down, with the vessel open - a weeks-long outage - so the whole design must buy
+12 to 24 months of operation per reload. That's why we tolerate a big initial
+excess and all the control machinery. And the LRM
 itself is the design tool: pick the number of batches and the enrichment to hit
 your targets for burnup, cycle length and reactivity control. Simple line, real
 leverage. Thank you - happy to take questions.

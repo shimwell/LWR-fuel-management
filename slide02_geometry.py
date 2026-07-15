@@ -28,9 +28,12 @@ def main():
 
     # Use named colors (understood by both OpenMC and matplotlib). Note OpenMC
     # treats RGB *tuples* as 0-255 integers, so float tuples would come out black.
+    # Clad is "gold" (not gray): CVD-simulated Machado-2009 deltaE against both
+    # neighbours (fuel, water) is >60 for protan/deutan/tritan, vs ~20 for the
+    # old slategray/steelblue pair, so the thin ring stays visible to everyone.
     colors = {
         fuel: "firebrick",
-        clad: "slategray",
+        clad: "gold",
         water: "steelblue",
     }
     width = (PITCH, PITCH)
@@ -46,15 +49,21 @@ def main():
     ax_xy.set_title("xy cross-section")
     ax_xy.set_xlabel("x [cm]"); ax_xy.set_ylabel("y [cm]")
 
+    # No outline here: the panel is so narrow that outline strokes swallow the
+    # thin clad strips; the (CVD-validated) fill colors mark the boundaries.
     root.plot(basis="yz", origin=(0.0, 0.0, 0.0), width=(PITCH, z_height),
               pixels=(200, 1000), color_by="material", colors=colors,
-              outline=True, axes=ax_yz)
+              outline=False, axes=ax_yz)
     ax_yz.set_title("yz side view")
     ax_yz.set_xlabel("y [cm]"); ax_yz.set_ylabel("z [cm]")
+    # The yz panel is narrow: more than two tick labels collide, and even two
+    # need a slant to stay apart.
+    ax_yz.set_xticks([-0.5, 0.5])
+    ax_yz.tick_params(axis="x", rotation=45)
 
     legend_handles = [
         Patch(facecolor="firebrick", edgecolor="k", label="UO$_2$ fuel"),
-        Patch(facecolor="slategray", edgecolor="k", label="Zircaloy-4 clad"),
+        Patch(facecolor="gold", edgecolor="k", label="Zircaloy-4 clad"),
         Patch(facecolor="steelblue", edgecolor="k", label="water"),
     ]
     fig.legend(handles=legend_handles, loc="lower center", ncol=3,
