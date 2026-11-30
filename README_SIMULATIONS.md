@@ -8,7 +8,7 @@ scipy). The `openmc` executable must be on PATH for scripts that call
 `model.run()` (eigenvalue solves), so activate the venv:
 
 ```bash
-source /home/jon/yamc-org/yamc-verification/.venv/bin/activate
+source /path/to/openmc-venv/bin/activate
 ```
 
 (A bare `python3` may resolve to a pyenv shim without OpenMC; if you do not
@@ -55,7 +55,7 @@ the slide-3 reactivity-vs-time plot; not used in the deck.
 ## Typical run order
 
 ```bash
-source /home/jon/yamc-org/yamc-verification/.venv/bin/activate
+source /path/to/openmc-venv/bin/activate
 python lwr_depletion.py            # once: makes depletion_run/depletion_results.h5
 python slide02_geometry.py
 python slide03_reactivity_vs_time.py
